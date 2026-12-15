@@ -11,15 +11,22 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    groups:
+      npm:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     versioning-strategy: increase
     allow:
       - dependency-type: "production"
     assignees: [zachleat]
 
   - package-ecosystem: github-actions
-    directories: [".github/workflows/**"]
+    directory: "/"
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
     assignees: [zachleat]
