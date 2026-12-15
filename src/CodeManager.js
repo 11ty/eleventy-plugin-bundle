@@ -48,8 +48,12 @@ export class CodeManager {
 		return this.runsAfterHtmlTransformer;
 	}
 
-	// Passed to `tree.matchSelector()` from `@11ty/posthtml` 1.1.0+ (string only, no backslash escapes)
+	// Passed to `tree.matchSelector()` from `@11ty/posthtml` 1.1.0+ (no backslash escapes)
 	setPluckedSelector(selector) {
+		if(Array.isArray(selector)) {
+			selector = selector.join(",");
+		}
+
 		this.pluckedSelector = selector;
 		this.setDelayed(Boolean(selector));
 	}

@@ -1244,3 +1244,13 @@ test("Plucker and prune plugins are skipped without tree.matchSelector", () => {
     assert.deepEqual(tree, [{ tag: "style", content: [] }]);
   }
 });
+
+test("Plucked selector arrays are joined", () => {
+  let manager = new CodeManager("css");
+  manager.setPluckedSelector(["style", "script"]);
+  assert.equal(manager.getPluckedSelector(), "style,script");
+  assert.equal(manager.isDelayed(), true);
+
+  manager.setPluckedSelector([]);
+  assert.equal(manager.isDelayed(), false);
+});
