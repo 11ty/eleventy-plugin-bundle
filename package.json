@@ -34,14 +34,13 @@
 	"homepage": "https://www.11ty.dev/",
 	"author": "Zach Leatherman (https://zachleat.com/)",
 	"devDependencies": {
-		"@11ty/eleventy": "^4.0.0-alpha.10",
+		"@11ty/eleventy": "^4.0.0-alpha.13",
 		"postcss": "^8.5.33",
 		"postcss-nested": "^9.0.1",
 		"sass": "^1.108.2"
 	},
 	"dependencies": {
 		"@11ty/eleventy-utils": "^3.1.0",
-		"obug": "^3.0.0",
-		"@11ty/posthtml-match-selector": "^1.1.0"
+		"obug": "^3.0.0"
 	}
 }

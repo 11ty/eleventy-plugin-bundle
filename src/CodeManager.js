@@ -48,7 +48,7 @@ export class CodeManager {
 		return this.runsAfterHtmlTransformer;
 	}
 
-	// posthtml-match-selector friendly
+	// Passed to `tree.matchSelector()` from `@11ty/posthtml` 1.1.0+ (string only, no backslash escapes)
 	setPluckedSelector(selector) {
 		this.pluckedSelector = selector;
 		this.setDelayed(Boolean(selector));

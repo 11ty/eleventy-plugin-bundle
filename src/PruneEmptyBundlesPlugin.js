@@ -1,5 +1,4 @@
 import { createDebug } from "obug";
-import matchHelper from "@11ty/posthtml-match-selector";
 
 import { OutOfOrderRender } from "./OutOfOrderRender.js"
 
@@ -94,13 +93,19 @@ export default function eleventyPruneEmptyBundles(eleventyConfig, options = {}) 
 			}
 
 			return function (tree) {
+				// @11ty/posthtml 1.1.0+
+				if(typeof tree.matchSelector !== "function") {
+					debug("You will need to upgrade your version of Eleventy core to remove empty bundle tags automatically.");
+					return;
+				}
+
 				let managers = eleventyConfig.getBundleManagers();
 				let selector = getSelector(managers);
 				if(!selector) {
 					return;
 				}
 
-				tree.match(matchHelper(selector), function (node) {
+				tree.matchSelector(selector, function (node) {
 					if(node.attrs && node.attrs[ATTRS.keep] !== undefined) {
 						delete node.attrs[ATTRS.keep];
 						return node;

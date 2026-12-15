@@ -6,6 +6,8 @@ import * as sass from "sass";
 import bundlePlugin, { Bundle } from "../src/BundlePlugin.js";
 import { OutOfOrderRender } from "../src/OutOfOrderRender.js";
 import { CodeManager } from "../src/CodeManager.js";
+import { addHtmlPlucker } from "../src/BundlePlucker.js";
+import pruneEmptyBundles from "../src/PruneEmptyBundlesPlugin.js";
 
 // Use this when core v4.0.0-alpha.9 is released
 // process.env.ELEVENTY_SKIP_BUNDLE_PLUGIN = true;
@@ -1216,4 +1218,29 @@ test("inject maxInlineSize rejects invalid values (Issue #53)", () => {
   let manager = new CodeManager("css");
   assert.throws(() => manager.setInject({ mode: "size", maxInlineSize: -1 }));
   assert.throws(() => manager.setInject({ mode: "size", maxInlineSize: "4kb" }));
+});
+
+test("Plucker and prune plugins are skipped without tree.matchSelector", () => {
+  class HtmlTransformer {
+    static SUPPORTS_PLUGINS_ENABLED_CALLBACK = true;
+    plugins = [];
+    addPosthtmlPlugin(ext, fn) {
+      this.plugins.push(fn);
+    }
+  }
+
+  let manager = new CodeManager("css");
+  manager.setPluckedSelector("style");
+
+  let htmlTransformer = new HtmlTransformer();
+  let $config = { htmlTransformer, getBundleManagers: () => ({ css: manager }) };
+  addHtmlPlucker($config, manager);
+  pruneEmptyBundles($config);
+
+  assert.equal(htmlTransformer.plugins.length, 2);
+  for(let plugin of htmlTransformer.plugins) {
+    let tree = [{ tag: "style", content: [] }];
+    plugin({ url: "/" })(tree);
+    assert.deepEqual(tree, [{ tag: "style", content: [] }]);
+  }
 });

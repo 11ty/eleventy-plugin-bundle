@@ -1,5 +1,4 @@
 import { createDebug } from "obug";
-import matchHelper from "@11ty/posthtml-match-selector";
 
 import { OutOfOrderRender } from "./OutOfOrderRender.js";
 
@@ -33,7 +32,13 @@ export function addHtmlPlucker(eleventyConfig, bundleManager) {
 			}
 
 			return function (tree) {
-				tree.match(matchHelper(matchSelector), function (node) {
+				// @11ty/posthtml 1.1.0+
+				if(typeof tree.matchSelector !== "function") {
+					debug("You will need to upgrade your version of Eleventy core to bundle content from HTML selectors.");
+					return;
+				}
+
+				tree.matchSelector(matchSelector, function (node) {
 					try {
 						if(hasAttribute(node, ATTRS.ignore)) {
 							delete node.attrs[ATTRS.ignore];
