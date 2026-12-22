@@ -3,6 +3,7 @@ import fs from "fs";
 import Eleventy, { RenderPlugin } from "@11ty/eleventy";
 import * as sass from "sass";
 import bundlePlugin from "../eleventy.bundle.js";
+import matchHelper from "../src/matchHelper.js";
 
 // Special testing notes regarding overriding the bundled-with-core Bundle Plugin and using the Bundle Plugin from this repo:
 // Options: use a `configPath` with `force: true`
@@ -483,4 +484,12 @@ test("<style> plucked into bundle with buckets", async t => {
 	let results = await elev.toJSON();
 	t.deepEqual(normalize(results[0].content), `<div></div><style>@layer layer1 { * { color: yellow }
 body { color: blue } } @layer layer2 { * { color: red } } * { color: orange }</style>`)
+});
+
+test("Selector matching is as lenient as posthtml-match-helper v2", t => {
+	t.deepEqual(matchHelper("*"), []);
+	t.deepEqual(matchHelper("style,head > script"), { tag: "style" });
+	t.deepEqual(matchHelper("svg:style"), { tag: "svg:style" });
+	t.true(matchHelper("style.md:flex").attrs.class.test("md:flex"));
+	t.deepEqual(matchHelper(""), {});
 });

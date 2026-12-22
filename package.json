@@ -1,6 +1,6 @@
 {
 	"name": "@11ty/eleventy-plugin-bundle",
-	"version": "3.0.7",
+	"version": "3.0.8",
 	"description": "Little bundles of code, little bundles of joy.",
 	"main": "eleventy.bundle.js",
 	"type": "module",
@@ -57,6 +57,6 @@
 	"dependencies": {
 		"@11ty/eleventy-utils": "^2.0.2",
 		"debug": "^4.4.0",
-		"posthtml-match-helper": "^2.0.3"
+		"@11ty/posthtml-match-selector": "^1.2.0"
 	}
 }

@@ -1,5 +1,5 @@
 import debugUtil from "debug";
-import matchHelper from "posthtml-match-helper";
+import matchHelper from "./matchHelper.js";
 
 const debug = debugUtil("Eleventy:Bundle");
 

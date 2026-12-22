@@ -33,7 +33,7 @@ class CodeManager {
 		return this.runsAfterHtmlTransformer;
 	}
 
-	// posthtml-match-selector friendly
+	// @11ty/posthtml-match-selector friendly
 	setPluckedSelector(selector) {
 		this.pluckedSelector = selector;
 	}
